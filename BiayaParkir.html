@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Biaya Parkir</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 400px;
+            margin: 40px auto;
+        }
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+        h2 { text-align: center; }
+        input {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0078ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005fcc;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Hitung Biaya Parkir</h2>
+
+    <label>Jam Masuk:</label>
+    <input type="number" id="jamMasuk">
+
+    <label>Jam Keluar:</label>
+    <input type="number" id="jamKeluar">
+
+    <button onclick="hitung()">Hitung Biaya</button>
+
+    <table>
+        <tr>
+            <th>Jam Masuk</th>
+            <th>Jam Keluar</th>
+            <th>Lama</th>
+            <th>Keluaran Biaya</th>
+        </tr>
+        <tr>
+            <td id="outMasuk">-</td>
+            <td id="outKeluar">-</td>
+            <td id="outLama">-</td>
+            <td id="outBiaya">-</td>
+        </tr>
+    </table>
+
+<script>
+    function hitung() {
+        let masuk = parseInt(document.getElementById("jamMasuk").value);
+        let keluar = parseInt(document.getElementById("jamKeluar").value);
+
+        if (isNaN(masuk) || isNaN(keluar) || keluar < masuk) {
+            alert("Input jam tidak valid.");
+            return;
+        }
+
+        let lama = keluar - masuk;
+        let biaya = 0;
+
+        if (lama <= 2) {
+            biaya = 3000;
+        } else {
+            biaya = 3000 + ((lama - 2) * 1000);
+        }
+
+        document.getElementById("outMasuk").innerText = masuk;
+        document.getElementById("outKeluar").innerText = keluar;
+        document.getElementById("outLama").innerText = lama + " jam";
+        document.getElementById("outBiaya").innerText = biaya.toLocaleString('id-ID');
+    }
+</script>
+
+</body>
+</html>
